@@ -32,6 +32,11 @@ export interface AppDeps {
   store: VerdictStore;
   /** Reported on /health so a deployment that would lose envelopes is visible. */
   storeKind?: "postgres" | "memory";
+  /** Reported on /health so deployments with different models can be told apart. */
+  provider?: string;
+  model?: string;
+  /** Reported on /health; defaults to the host's Git commit environment variable. */
+  commit?: string | null;
   pipeline: (input: PipelineInput) => Promise<PipelineResult | "no-verdict" | "no-delivery-receipt">;
   /**
    * Why the request's terms can't be judged (empty when they match the chain). Throws when the chain
@@ -71,6 +76,9 @@ export function createApp(deps: AppDeps): Hono<VerifierEnv> {
       verifier: deps.verifierKey.publicKey(),
       verifierHex: deps.verifierKey.rawPublicKey().toString("hex"),
       ...(deps.storeKind ? { store: deps.storeKind } : {}),
+      commit: deps.commit ?? process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.GIT_COMMIT ?? null,
+      provider: deps.provider ?? null,
+      model: deps.model ?? null,
       verdictRequests: metrics.verdictRequests,
       verdictFailures: metrics.verdictFailures,
     }),
@@ -213,6 +221,8 @@ export async function buildVerifierApp(config: VerifierConfig): Promise<Hono<Ver
     verifierKey: config.verifierKey,
     store,
     storeKind: config.databaseUrl ? "postgres" : "memory",
+    provider: config.provider,
+    model: config.model,
     checkTerms: (terms, milestone) => checkTermsAgainstChain(terms, milestone, chain),
     pipeline: async (input) =>
       runPipeline(input, {
