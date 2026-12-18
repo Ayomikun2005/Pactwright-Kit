@@ -48,9 +48,9 @@ describe("withPactwright (Next.js App Router)", () => {
     const handler = withPactwright(options, route, config, facilitator());
     const res = await handler(new Request("https://shop.example/api/data"));
     expect(res.status).toBe(402);
-    const body = await res.json();
+    const body = (await res.json()) as { x402Version: number; accepts: { extra: { pactwright: { condition: unknown } } }[] };
     expect(body.x402Version).toBe(2);
-    expect(body.accepts[0].extra.pactwright.condition).toBeTruthy();
+    expect(body.accepts[0]!.extra.pactwright.condition).toBeTruthy();
   });
 
   it("serves paid output and signs exact response body bytes", async () => {
