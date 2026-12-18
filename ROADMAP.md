@@ -17,6 +17,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[-]` dropped (ADR) · 
 
 | Section | Tasks | Done | % |
 |---|---|---|---|
+| 2026-12-16 | `wave/dimeji-dev399-pactwright` (#300-#303) | — | Added verifier privacy redactors (secret keys/tokens and toggleable PII with Luhn cards), an idempotent dry-runnable evidence retention sweeper, and an HMAC-signed seller webhook dispatcher with bounded retries, timeouts and an SSRF guard, with adversarial tests for each. |
 | 2026-12-16 | `wave/essence-oss-pactwright` (#309-#312) | — | Added ADR-019 and ADR-020 adversarial HTTP/challenge suites, exact `verify.minAmount` boundary tests with negative-minAmount schema rejection, and the deterministic `MockLlmProvider` test harness (queued readings, delays, 429s, refusals, production guard). |
 | Foundations (this repo) | 7 | 7 | 100% |
 | Phase 3 — Kit | 31 | 28 | 90% |
